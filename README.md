@@ -1,6 +1,8 @@
 # Re-Engineered Dual-Branch Scale Disentanglement Framework for Text-Video Retrieval
 
-Implementation of the **Re-Engineered Dual-Branch Scale Disentanglement Framework**, integrating **X-CLIP** and **TS2-Net** backbones for fine- and coarse-grained cross-modal retrieval.
+[![ScienceDirect](https://img.shields.io/badge/ScienceDirect-Elsevier-orange.svg)](https://doi.org/10.1016/j.patrec.2025.06.014)
+
+Implementation of the paper named **Dual-Branch Scale Disentanglement Framework for Text-Video Retrieval**, integrating **X-CLIP** and **TS2-Net** backbones for fine- and coarse-grained cross-modal retrieval.
 
 ---
 
