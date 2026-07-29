@@ -16,6 +16,7 @@ This framework solves this problem using a **Plug-and-Play Dual-Branch Scale Dis
 ---
 
 ## Architecture & Methodology
+```text
                                ┌───────────────────────────┐
                                │        Input Video        │
                                └─────────────┬─────────────┘
@@ -43,6 +44,7 @@ This framework solves this problem using a **Plug-and-Play Dual-Branch Scale Dis
                    │   Total Loss ($\mathcal{L}_{total}$)      │
                    │ $\mathcal{L}_{local} + \mathcal{L}_{global}$│
                    └───────────────────────────────────────────┘
+```
 
 ### Integrated Backbones
 
