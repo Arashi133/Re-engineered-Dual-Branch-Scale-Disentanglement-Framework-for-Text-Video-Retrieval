@@ -16,36 +16,16 @@ This framework solves this problem using a **Plug-and-Play Dual-Branch Scale Dis
 ---
 
 ## Architecture & Methodology
-```text
-                               ┌───────────────────────────┐
-                               │        Input Video        │
-                               └─────────────┬─────────────┘
-                                             │
-                                   ┌─────────┴─────────┐
-                                   │   Frame Encoder   │ (ViT-B/16 / Token Shift)
-                                   └────┬─────────┬────┘
-                                        │         │
-                 ┌──────────────────────┘         └──────────────────────┐
-                 ▼                                                       ▼
-  ┌─────────────────────────────┐                         ┌─────────────────────────────┐
-  │ Local Temporal Encoder      │                         │ Global Temporal Encoder     │
-  │ ($Enc_{local}$)             │                         │ ($Enc_{global}$)            │
-  └──────────────┬──────────────┘                         └──────────────┬──────────────┘
-                 │ ($V_L$)                                               │ ($V_G$)
-                 ▼                                                       ▼
-  ┌─────────────────────────────┐                         ┌─────────────────────────────┐
-  │ Local Alignment             │                         │ Global Alignment            │
-  │ (Frame-Word Matching)       │                         │ (Sentence-Video Matching)   │
-  └──────────────┬──────────────┘                         └──────────────┬──────────────┘
-                 │                                                       │
-                 └───────────────────────┬───────────────────────────────┘
-                                         ▼
-                   ┌───────────────────────────────────────────┐
-                   │   Total Loss ($\mathcal{L}_{total}$)      │
-                   │ $\mathcal{L}_{local} + \mathcal{L}_{global}$│
-                   └───────────────────────────────────────────┘
+```mermaid
+graph TD
+    A[Input Video] --> B[Frame Encoder <br/> ViT-B/16 / Token Shift]
+    B --> C[Local Temporal Encoder <br/> Enc_local]
+    B --> D[Global Temporal Encoder <br/> Enc_global]
+    C -->|V_L| E[Local Alignment <br/> Frame-Word Matching]
+    D -->|V_G| F[Global Alignment <br/> Sentence-Video Matching]
+    E --> G[Total Loss L_total = L_local + L_global]
+    F --> G
 ```
-
 ### Integrated Backbones
 
 1. **X-CLIP Integration**:
